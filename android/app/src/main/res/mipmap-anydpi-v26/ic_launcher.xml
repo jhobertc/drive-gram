@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícone adaptativo: cada celular aplica a própria máscara (círculo, quadrado...) sem cortar o desenho -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/fundo_icone" />
+    <foreground android:drawable="@mipmap/ic_launcher_frente" />
+</adaptive-icon>

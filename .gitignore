@@ -1,0 +1,23 @@
+# gerados
+dist/
+android/build/
+android/app/build/
+android/app/src/main/assets/www/
+android/.gradle/
+app_src/assets/icon.ico
+helpers/sidebar
+.wintools/
+.androidtools/
+node_modules/
+
+# binários de terceiros (baixar: veja o README)
+vendor/
+
+# chave da API do Telegram (pessoal)
+app_src/src/chave-api.dat
+
+# mídia de divulgação e rascunhos
+promo/
+prints/
+.DS_Store
+*.apk

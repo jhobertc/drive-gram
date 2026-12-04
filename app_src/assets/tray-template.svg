@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 180 910 660" width="1024" height="1024">
+  <defs>
+    <path id="full" d="M250 512 C250 400 340 370 420 410 C470 435 490 470 512 512 C534 554 554 589 604 614 C684 654 774 624 774 512 C774 400 684 370 604 410 C554 435 534 470 512 512 C490 554 470 589 420 614 C340 654 250 624 250 512 Z"/>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="-300" y="-300" width="1600" height="1600">
+      <rect x="-300" y="-300" width="1600" height="1600" fill="#FFFFFF"/>
+      <path d="M817.5 327 L698.3 461.9 L673.4 453.2 L673.9 441.2 A48 7 -87.8 0 0 677.5 345.2 L680.3 273.3 Z" fill="#000000"/>
+    </mask>
+  </defs>
+  <g transform="translate(-83.7 157.7) scale(0.95)">
+    <g mask="url(#cut)" fill="none" stroke-linecap="round">
+      <use href="#full" stroke="#000000" stroke-width="92" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g fill="#000000">
+    <circle cx="589.8" cy="537.3" r="16"/>
+    <circle cx="600.1" cy="505" r="16"/>
+    <circle cx="608" cy="471.9" r="16"/>
+    <circle cx="616.4" cy="439" r="16"/>
+    <circle cx="630.4" cy="408.1" r="16"/>
+    <circle cx="652.6" cy="382.5" r="16"/>
+  </g>
+  <g transform="translate(662.9 318.3) scale(1.235) rotate(-12)" fill="#000000">
+    <path d="M0 40 L220 -50 L170 150 L100 105 Z"/>
+    <path d="M75 85 L85 165 L118 117 Z" fill-opacity="0.75"/>
+  </g>
+</svg>

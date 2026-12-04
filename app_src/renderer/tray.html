@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drive Gram — Barra</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="tray-body">
+  <header class="tray-head">
+    <img src="../assets/icon.svg" alt="Drive Gram">
+    <div class="tray-head-info">
+      <b>Jhobert - Drive Gram</b>
+      <small id="tSub">Conectando…</small>
+    </div>
+    <span class="tray-pill" id="tStatus">—</span>
+  </header>
+
+  <section class="tray-ativ oculto" id="tAtiv">
+    <div class="tray-ativ-row">
+      <span class="tipo" id="tAtivTipo">enviando</span>
+      <span class="nome" id="tAtivNome"></span>
+      <span id="tAtivPct">0%</span>
+    </div>
+    <div class="barra"><i id="tAtivBar"></i></div>
+  </section>
+
+  <div class="tray-search">
+    <input id="tBusca" placeholder="Buscar e abrir arquivo rápido…" spellcheck="false" autocomplete="off">
+  </div>
+
+  <div class="tray-lista" id="tLista">
+    <p class="vazio">Carregando arquivos…</p>
+  </div>
+
+  <div class="tray-drop" id="tDrop">
+    <span>Solte arquivos aqui para enviar</span>
+    <button class="prim" id="tBtEnviar">Enviar…</button>
+  </div>
+
+  <footer class="tray-foot">
+    <button class="sec" id="tBtFinder">Finder</button>
+    <button class="sec" id="tBtSync">Sincronizar</button>
+    <button class="sec" id="tBtMount">Desmontar</button>
+    <button class="sec" id="tBtJanela">Janela</button>
+    <button class="perigo" id="tBtSair">Sair</button>
+  </footer>
+
+  <div id="tToast" class="toast oculto"></div>
+  <script type="module" src="tray.js"></script>
+</body>
+</html>

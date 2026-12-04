@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drive Gram</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="lateral">
+  <div class="marca">
+    <img src="../assets/icon.svg" alt="Drive Gram">
+    <div><b>Drive Gram</b><small>Telegram como disco</small></div>
+  </div>
+  <nav>
+    <button class="nav ativo" data-tela="unidade">Unidade</button>
+    <button class="nav" data-tela="busca"><span>Buscar</span><kbd class="atalho">⌘K</kbd></button>
+    <button class="nav" data-tela="sync">Sincronizar</button>
+    <button class="nav" data-tela="armazenamento">Armazenamento</button>
+    <button class="nav" data-tela="lixeira"><span>Lixeira</span><kbd class="atalho oculto" id="nLixeira"></kbd></button>
+    <button class="nav" data-tela="opcoes">Opções</button>
+    <button class="nav" data-tela="registro">Registro</button>
+  </nav>
+  <div class="usuario" id="usuario"></div>
+</aside>
+
+<main>
+  <!-- Login: QR Code ou telefone -->
+  <section id="telaLogin" class="tela oculto">
+    <h1>Entrar no <span class="neon">Telegram</span></h1>
+    <p class="sub">Depois do login é tudo automático: o canal privado <b>Jhobert - Drive Gram</b> é criado na sua conta e a unidade é montada.</p>
+    <p class="erro-inline oculto" id="semChave">Esta cópia do Drive Gram está incompleta (sem a chave do app).</p>
+    <div class="cartao oculto" id="passoReconectando">
+      <h2>Entrando na sua conta...</h2>
+      <p class="dica" id="dicaReconectando">Usando o login salvo. Não precisa escanear de novo.</p>
+      <div class="barra"><i class="anda"></i></div>
+      <div class="acoes"><button class="sec" id="btOutraConta">Entrar com outra conta</button></div>
+    </div>
+    <div class="abas" id="abas">
+      <button class="aba ativo" data-aba="qr">QR Code</button>
+      <button class="aba" data-aba="tel">Telefone</button>
+    </div>
+    <div class="cartao qrcartao" id="passoQr">
+      <div class="qrbox"><img id="qrImg" alt="QR Code de login"><div id="qrCarregando" class="qrcarr">Gerando QR Code…</div></div>
+      <ol class="passos">
+        <li>Abra o <b>Telegram</b> no celular.</li>
+        <li>Vá em <b>Configurações → Dispositivos → Conectar dispositivo</b>.</li>
+        <li>Aponte a câmera para este QR Code.</li>
+      </ol>
+    </div>
+    <div class="cartao oculto" id="passoTel">
+      <h2>Seu número</h2>
+      <label>Seu número do Telegram (com DDD)<input id="tel" placeholder="+55 00 00000-0000" inputmode="tel" autocomplete="off"></label>
+      <p class="dica" id="telPrevia"></p>
+      <div class="acoes"><button class="prim" id="btCodigo">Enviar código</button></div>
+    </div>
+    <div class="cartao oculto" id="passoCod">
+      <h2>Código</h2>
+      <p class="dica" id="dicaCod">Digite o código que chegou no app do Telegram.</p>
+      <label>Código<input id="cod" inputmode="numeric" maxlength="8" placeholder="12345"></label>
+      <div class="acoes"><button class="prim" id="btEntrar">Entrar</button><button class="sec" id="btVoltarTel">Voltar</button></div>
+    </div>
+    <div class="cartao oculto" id="passoSenha">
+      <h2>Verificação em duas etapas</h2>
+      <p class="dica">Sua conta tem senha de duas etapas. Digite-a para concluir.</p>
+      <label>Senha da nuvem do Telegram<input id="senha" type="password" autocomplete="off"></label>
+      <div class="acoes"><button class="prim" id="btSenha">Confirmar</button></div>
+    </div>
+  </section>
+
+  <!-- Painel -->
+  <section id="telaUnidade" class="tela oculto">
+    <div class="disco" id="disco">
+      <div class="disco-icone"><img src="../assets/icon.svg" alt="Drive Gram"></div>
+      <div class="disco-info">
+        <h1 id="discoTitulo">Jhobert - Drive Gram</h1>
+        <p id="discoSub" class="sub">Desmontado</p>
+        <div class="barra"><i style="width:2%"></i></div>
+        <small id="discoUso">∞ livre</small>
+      </div>
+      <div class="disco-acoes">
+        <label class="letra">Letra<select id="letra"></select></label>
+        <button class="prim" id="btMontar">Montar unidade</button>
+        <button class="sec oculto" id="btAbrir">Abrir no Explorador</button>
+        <button class="sec" id="btEnviarRapido">Enviar arquivos…</button>
+        <button class="sec oculto" id="btDesmontar">Desmontar</button>
+      </div>
+    </div>
+
+    <div class="grade">
+      <div class="numero"><b id="nArq">0</b><span>arquivos</span></div>
+      <div class="numero"><b id="nPastas">0</b><span>pastas</span></div>
+      <div class="numero"><b id="nUso">0 B</b><span>no Telegram</span></div>
+      <div class="numero"><b id="nModo">—</b><span>modo</span></div>
+    </div>
+
+    <div class="cartao">
+      <h2>Transferências</h2>
+      <div id="atividade" class="atividade"><p class="vazio">Nenhuma transferência agora.</p></div>
+    </div>
+    <div class="cartao">
+      <h2>Histórico</h2>
+      <p class="dica" id="resumoHist"></p>
+      <div id="listaHist" class="atividade"><p class="vazio">Nada enviado ou baixado ainda.</p></div>
+      <div class="acoes"><button class="sec" id="btLimparHist">Limpar histórico</button></div>
+    </div>
+    <div class="aviso oculto" id="avisoWinfsp">
+      <span>Falta o componente <b>WinFsp</b>: sem ele a unidade só aceita arquivos de até 50 MB. Ele já vem junto com o Drive Gram, é só instalar (o Windows vai pedir permissão).</span>
+      <button class="prim" id="btWinfsp">Instalar WinFsp</button>
+    </div>
+  </section>
+
+  <section id="telaBusca" class="tela oculto">
+    <h1>Buscar arquivos</h1>
+    <p class="sub">Pesquisa instantânea em todo o índice do Drive Gram — sem precisar varrer pastas lentas no Finder.</p>
+    <div class="cartao">
+      <div class="linha busca-topo">
+        <input id="campoBusca" placeholder="Buscar por nome, extensão ou pasta… (⌘K)" spellcheck="false" autocomplete="off">
+        <select id="ordemBusca">
+          <option value="recentes">Mais recentes</option>
+          <option value="maior">Maior tamanho</option>
+          <option value="nome">Nome (A–Z)</option>
+        </select>
+      </div>
+      <div class="filtros-busca" id="filtrosBusca">
+        <button class="pilula ativo" data-tipo="todos">Todos</button>
+        <button class="pilula" data-tipo="fotos">Fotos</button>
+        <button class="pilula" data-tipo="videos">Vídeos</button>
+        <button class="pilula" data-tipo="musicas">Músicas</button>
+        <button class="pilula" data-tipo="documentos">Documentos</button>
+        <button class="pilula" data-tipo="compactados">Compactados</button>
+        <button class="pilula" data-tipo="pastas">Pastas</button>
+      </div>
+      <p class="dica" id="resumoBusca">Digite para filtrar ou navegue pelos arquivos mais recentes.</p>
+      <div class="resultados-busca" id="listaBusca"><p class="vazio">Carregando índice…</p></div>
+    </div>
+  </section>
+
+  <section id="telaSync" class="tela oculto">
+    <h1>Sincronizar</h1>
+    <p class="sub">Traz para a unidade os arquivos que você já tem no Telegram, organizados em pastas. Nada é reenviado nem ocupa espaço extra.</p>
+    <div class="cartao">
+      <h2>Como fica na unidade</h2>
+      <p class="dica caminho">Jhobert - Drive Gram/Jhobert - Drive Gram/<b>Nome da conversa</b>/Fotos · Vídeos · Músicas · Documentos · Programas · Compactados · Outros</p>
+      <p class="dica">Apagar um arquivo dessa pasta tira ele só da unidade: a mensagem original continua no Telegram. Figurinhas, GIFs, áudios de voz e vídeos redondos ficam de fora.</p>
+      <div class="sync-status" id="syncStatus">Ainda não sincronizado.</div>
+      <div class="barra oculto" id="syncBarra"><i class="anda"></i></div>
+      <div class="acoes">
+        <button class="prim" id="btSincronizar">Sincronizar agora</button>
+        <label class="chave"><input type="checkbox" id="optSyncAuto"> Sincronizar sozinho (a cada 15 minutos)</label>
+      </div>
+    </div>
+    <div class="cartao">
+      <h2>Pastas = canais privados</h2>
+      <p class="dica">Cada pasta que você cria na unidade (fora da pasta Jhobert - Drive Gram) vira um <b>canal privado</b> com o mesmo nome, e os arquivos dela ficam guardados lá. E cada canal privado que você criar no Telegram, até pelo celular, vira uma pasta aqui. O que você enviar no canal aparece na pasta, e o que apagar no canal some da pasta. Renomear a pasta renomeia o canal.</p>
+      <p class="dica">Apagar a pasta inteira só tira ela da unidade: o canal continua no Telegram, com tudo, e você traz de volta aqui.</p>
+      <div class="convs" id="listaPastas"><p class="vazio">Nenhuma pasta ainda. Crie uma pasta na unidade ou um canal privado no Telegram.</p></div>
+    </div>
+    <div class="cartao">
+      <h2>Conversas para sincronizar</h2>
+      <p class="dica">Marque de onde trazer os arquivos (vão para a pasta Jhobert - Drive Gram). Seus canais privados não aparecem aqui porque já viram pastas.</p>
+      <div class="linha">
+        <input id="filtroConv" placeholder="Procurar conversa..." spellcheck="false">
+        <button class="sec" id="btMarcarMeus">Só os meus</button>
+        <button class="sec" id="btDesmarcar">Desmarcar todos</button>
+      </div>
+      <div class="convs" id="listaConv"><p class="vazio">Abra esta aba conectado para carregar suas conversas.</p></div>
+      <div class="acoes"><button class="sec" id="btSalvarConv">Salvar escolha</button></div>
+    </div>
+    <div class="cartao">
+      <h2>Outros computadores</h2>
+      <p class="dica">Instale o Drive Gram no outro computador e entre com a <b>mesma conta</b>. A unidade aparece igual, com as mesmas pastas e arquivos. O que você muda em um computador aparece no outro em cerca de 1 minuto.</p>
+      <div class="acoes"><button class="sec" id="btBuscar">Buscar mudanças agora</button></div>
+    </div>
+  </section>
+
+  <section id="telaArmazenamento" class="tela oculto">
+    <h1>Armazenamento</h1>
+    <p class="sub">O que ocupa espaço no Telegram e no seu computador.</p>
+    <div class="cartao">
+      <h2>No Telegram, por tipo</h2>
+      <div id="listaCategorias" class="atividade"><p class="vazio">Carregando…</p></div>
+      <h2>Maiores arquivos</h2>
+      <div id="listaMaiores" class="atividade"></div>
+    </div>
+    <div class="cartao">
+      <h2>Neste computador (cache)</h2>
+      <p class="dica" id="infoCache"></p>
+      <p class="dica">Limpar o cache não apaga nada do Telegram: só as cópias locais. A unidade é desmontada e montada de novo, e os arquivos voltam a ser baixados quando abertos.</p>
+      <div class="acoes"><button class="sec" id="btLimparCache">Limpar cache</button></div>
+    </div>
+    <div class="cartao">
+      <h2>Arquivos duplicados</h2>
+      <p class="dica" id="resumoDup"></p>
+      <p class="dica">Arquivos idênticos colados de novo já não são reenviados: o app reaproveita o que está no Telegram. Remover cópias manda para a Lixeira e mantém o mais antigo.</p>
+      <div id="listaDup" class="convs"></div>
+    </div>
+  </section>
+
+  <section id="telaLixeira" class="tela oculto">
+    <h1>Lixeira</h1>
+    <p class="sub" id="subLixeira">O que você apaga na unidade fica aqui por 30 dias e pode ser restaurado. Depois disso é apagado do Telegram.</p>
+    <div class="cartao">
+      <div id="listaLixeira" class="convs"><p class="vazio">Lixeira vazia.</p></div>
+      <div class="acoes"><button class="perigo" id="btEsvaziar">Esvaziar lixeira</button></div>
+    </div>
+  </section>
+
+  <section id="telaOpcoes" class="tela oculto">
+    <h1>Opções</h1>
+    <div class="cartao">
+      <label class="chave"><input type="checkbox" id="optAutoMount"> Montar a unidade automaticamente ao abrir</label>
+      <label class="chave"><input type="checkbox" id="optAutoStart"> Iniciar com o Windows (minimizado na bandeja)</label>
+      <label>Cache local máximo (GB)<input id="optCache" type="number" min="1" max="500"></label>
+      <p class="dica">O cache guarda cópias dos arquivos abertos recentemente para ficarem rápidos. Mudança vale na próxima montagem.</p>
+      <h2>Cache de carregamento</h2>
+      <p class="dica">Guarda só o começo de cada arquivo (o que o sistema usa para miniaturas e informações), para as pastas abrirem rápido. Ao abrir uma pasta, ele já vai buscando sozinho. Usa no máximo 1 GB.</p>
+      <p class="dica" id="infoPrevias"></p>
+      <h2>Ícones e miniaturas</h2>
+      <label class="chave"><input type="checkbox" id="optMiniaturas"> Pré-carregar ícones e miniaturas de toda a unidade em segundo plano</label>
+      <p class="dica">Prepara aos poucos, sem atrapalhar, os ícones e as miniaturas de fotos, vídeos, PDF, livros e documentos. O sistema guarda tudo, então as pastas já abrem com as prévias prontas. A pasta que você abre passa na frente.</p>
+      <p class="dica" id="infoMiniaturas"></p>
+      <div class="acoes"><button class="prim" id="btSalvarOpc">Salvar</button><button class="sec" id="btLimparPrevias">Limpar cache de carregamento</button></div>
+    </div>
+    <div class="cartao">
+      <h2>Chave da API do Telegram (Sessões Ativas)</h2>
+      <p class="dica">O nome exibido em <b>Configurações → Dispositivos</b> no Telegram depende da chave (API ID / API Hash) registrada em <b>my.telegram.org</b>. Para aparecer como <b>Drive Gram</b>, crie um app com esse nome em my.telegram.org, salve abaixo, clique em <b>Sair da conta</b> e entre novamente.</p>
+      <p class="dica" id="infoApiCustom"></p>
+      <div class="linha">
+        <label>API ID<input id="optApiId" inputmode="numeric" placeholder="Ex.: 12345678" autocomplete="off"></label>
+        <label class="largo">API Hash<input id="optApiHash" type="password" placeholder="32 caracteres hexadecimais" autocomplete="off"></label>
+      </div>
+      <div class="acoes">
+        <button class="prim" id="btSalvarApi">Salvar chave API</button>
+        <button class="sec oculto" id="btLimparApi">Voltar para chave padrão</button>
+      </div>
+    </div>
+    <div class="cartao">
+      <h2>Conta e dados</h2>
+      <p class="dica">Os arquivos ficam no canal privado <b id="nomeCanal">Jhobert - Drive Gram</b>. O índice (nomes e pastas) é salvo também no canal, no arquivo drivegram-indice.json (fica só a versão mais nova).</p>
+      <div class="acoes">
+        <button class="sec" id="btBackup">Salvar índice no Telegram agora</button>
+        <button class="sec" id="btDados">Abrir pasta de dados</button>
+        <button class="perigo" id="btSair">Sair da conta</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="telaRegistro" class="tela oculto">
+    <h1>Registro</h1>
+    <pre id="log" class="log"></pre>
+  </section>
+
+  <div id="toast" class="toast oculto"></div>
+  <div id="soltar" class="soltar oculto"><div>Solte para enviar ao Telegram</div></div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

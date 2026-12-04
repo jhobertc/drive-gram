@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Drive Gram</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- entrada / espera -->
+<section id="telaEspera" class="boas-vindas">
+  <img src="icon.png" alt="" class="logo">
+  <div class="girando" id="girando"></div>
+  <p id="msgEspera">Conectando ao Telegram…</p>
+  <button id="btTentar" class="bt cheio oculto">Tentar de novo</button>
+</section>
+
+<section id="telaLogin" class="boas-vindas oculto">
+  <img src="icon.png" alt="" class="logo">
+  <h1>Drive Gram</h1>
+  <p class="sub">Seus arquivos guardados no Telegram, sem limite de espaço.</p>
+  <form id="formLogin" class="cartao-login">
+    <div class="passos"><i data-p="telefone"></i><i data-p="codigo"></i><i data-p="senha"></i></div>
+    <h2 id="loginTitulo"></h2>
+    <p id="loginDica" class="dica"></p>
+    <input id="loginCampo" required>
+    <p id="loginErro" class="erro"></p>
+    <button type="submit" id="btLogin" class="bt cheio">Continuar</button>
+    <button type="button" id="btOutroNumero" class="bt texto oculto">Usar outro número</button>
+  </form>
+</section>
+
+<!-- app -->
+<div id="app" class="oculto">
+  <header id="topo">
+    <button id="btVoltar" class="bt-ic oculto" aria-label="Voltar"></button>
+    <div class="titulos"><h1 id="titulo">Drive Gram</h1><p id="subtitulo"></p></div>
+    <button id="btConta" class="avatar" aria-label="Conta"></button>
+  </header>
+  <div id="barraBusca">
+    <label class="busca"><span class="ic-busca"></span><input id="busca" type="search" placeholder="Buscar no Drive Gram" autocomplete="off" enterkeyhint="search"><button id="btLimparBusca" class="bt-ic oculto" aria-label="Limpar"></button></label>
+  </div>
+  <main id="conteudo"></main>
+  <div id="flutuantes">
+    <div id="toast" class="oculto"></div>
+    <div id="transf"></div>
+    <div id="salvarAqui" class="oculto"></div>
+    <button id="fab" class="fab"><span></span>Enviar</button>
+  </div>
+  <nav id="abas">
+    <button data-aba="arquivos" class="ativa"><span></span>Arquivos</button>
+    <button data-aba="recentes"><span></span>Recentes</button>
+    <button data-aba="lixeira"><span></span>Lixeira<b id="nLixeira" class="oculto"></b></button>
+  </nav>
+</div>
+
+<div id="fundo" class="oculto"></div>
+<div id="folha" class="oculto" role="dialog"></div>
+<input type="file" id="escolher" multiple hidden>
+<script src="app.js"></script>
+</body>
+</html>

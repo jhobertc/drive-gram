@@ -1,0 +1,28 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.drivegram.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.drivegram.app'
+        minSdk 29 // Android 10+: Downloads pelo MediaStore sem pedir permissão de armazenamento
+        targetSdk 35
+        versionCode 1
+        versionName '0.9.2'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug // shortcut: assinatura de debug deste Mac; criar keystore própria antes de publicar na Play Store
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
