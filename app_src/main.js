@@ -6,6 +6,7 @@ const fs = require('fs');
 const { Engine } = require('./src/engine');
 const { spawn } = require('child_process');
 const { winfspInstalled } = require('./src/mount');
+const { buscarNovaVersao } = require('./src/versao');
 
 app.setName('Drive Gram');
 if (!process.argv.some((a) => a.startsWith('--user-data-dir='))) {
@@ -288,6 +289,8 @@ async function enviarPeloDialogo() {
   return res;
 }
 
+let novaVersao = null; // { versao, url } quando há Release mais nova no GitHub
+
 function updateTray(state) {
   if (!tray) return;
   const logado = state && (state.status === 'conectado' || state.status === 'montado');
@@ -312,6 +315,7 @@ function updateTray(state) {
   const tpl = [
     { label: `Jhobert - Drive Gram · ${m ? 'Montado' : logado ? 'Conectado' : 'Desconectado'}`, enabled: false },
   ];
+  if (novaVersao) tpl.push({ label: `Baixar a versão ${novaVersao.versao}…`, click: () => shell.openExternal(novaVersao.url) });
   if (logado && state.user) {
     const arqs = (state.stats?.files || 0).toLocaleString('pt-BR');
     tpl.push({ label: `${state.user.name || state.user.phone} · ${arqs} arqs (${fmtBytes(state.stats?.bytes || 0)})`, enabled: false });
@@ -454,6 +458,15 @@ app.whenReady().then(async () => {
   });
   updateTray(engine.state());
   engine.refreshLetters();
+  buscarNovaVersao(app.getVersion()).then((v) => {
+    if (!v) return;
+    novaVersao = v;
+    updateTray(engine.state());
+    if (!Notification.isSupported()) return;
+    const n = new Notification({ title: 'Drive Gram: versão nova', body: `A versão ${v.versao} está disponível. Clique para baixar.` });
+    n.on('click', () => shell.openExternal(v.url));
+    n.show();
+  });
 
   // reconecta sozinho e monta se estava configurado
   try {

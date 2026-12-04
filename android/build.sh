@@ -27,7 +27,7 @@ NODE_PATH="$APPSRC/node_modules" "$TOOLS/node_modules/.bin/esbuild" web/app.js \
   --alias:fs=./web/shim-fs.js --alias:os=./web/shim-node.js --alias:util=./web/shim-node.js --alias:crypto=./web/shim-crypto.js \
   --alias:path="$APPSRC/node_modules/path-browserify" \
   --alias:net=./web/shim-vazio.js --alias:socks=./web/shim-vazio.js --alias:node-localstorage=./web/shim-vazio.js \
-  --define:__CHAVE__="\"$CHAVE\"" --define:__VERSAO__="\"$(date +%d/%m\ %H:%M)\"" --define:global=globalThis --log-level=warning
+  --define:__CHAVE__="\"$CHAVE\"" --define:__VERSAO__="\"$(date +%d/%m\ %H:%M)\"" --define:__VERSAO_APP__="\"$(node -p "require('$APPSRC/package.json').version")\"" --define:global=globalThis --log-level=warning
 # envio em Web Workers (cifra fora da thread da tela); "window" falso para o GramJS se ver como navegador
 NODE_PATH="$APPSRC/node_modules" "$TOOLS/node_modules/.bin/esbuild" web/envio-worker.js \
   --bundle --minify --platform=browser --format=iife --target=chrome90 --outfile="$WWW/envio.js" \

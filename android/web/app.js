@@ -3,6 +3,7 @@
 const { Motor, mensagemErro } = require('./motor');
 const { categoria, nomeSeguro, caminhoLivre } = require('../../app_src/src/sync');
 const { baseOf, parentOf, norm } = require('../../app_src/src/index-store');
+const { buscarNovaVersao } = require('../../app_src/src/versao');
 
 const $ = (id) => document.getElementById(id);
 
@@ -72,7 +73,7 @@ const iniciais = (nome) => (String(nome || '?').trim().split(/\s+/).slice(0, 2).
 let tToast;
 function toast(msg, erro) {
   const t = $('toast');
-  t.textContent = msg; t.className = erro ? 'erro' : '';
+  t.textContent = msg; t.className = erro ? 'erro' : ''; t.onclick = null;
   clearTimeout(tToast); tToast = setTimeout(() => t.classList.add('oculto'), erro ? 6000 : 3200);
 }
 async function tentar(fn, ok) {
@@ -556,3 +557,12 @@ window.dg = {
 
 motor.iniciar();
 window.aoCompartilhar();
+
+// aviso de versão nova: só avisa; a pessoa baixa pela página da Release
+buscarNovaVersao(__VERSAO_APP__).then((v) => {
+  if (!v) return;
+  toast(`Versão ${v.versao} disponível. Toque aqui para baixar.`);
+  const t = $('toast');
+  t.onclick = () => Android.abrirLink(v.url);
+  clearTimeout(tToast); tToast = setTimeout(() => t.classList.add('oculto'), 15000);
+});

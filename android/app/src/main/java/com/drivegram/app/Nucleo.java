@@ -331,6 +331,17 @@ final class Nucleo {
         @JavascriptInterface
         public String mimeDe(String nome) { return Nucleo.mimeDe(nome); }
 
+        /** Abre a página da versão nova no navegador (só links deste repositório). */
+        @JavascriptInterface
+        public boolean abrirLink(String url) {
+            Activity t = tela;
+            if (t == null || url == null || !url.startsWith("https://github.com/jhobertc/drive-gram/")) return false;
+            t.runOnUiThread(() -> {
+                try { t.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (ActivityNotFoundException ignored) { }
+            });
+            return true;
+        }
+
         /** Arquivos recebidos por Compartilhar: [{url, nome, tamanho}]. */
         @JavascriptInterface
         public String compartilhados() {
