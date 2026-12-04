@@ -136,6 +136,10 @@ node --test tests/*.test.js
 - A sessão do Telegram fica guardada só no seu aparelho. No Mac e no Windows, ela fica cifrada.
 - O canal é privado: só a sua conta tem acesso a ele.
 
+## Contribuir
+
+Achou um problema ou tem uma ideia? Abra uma [issue](https://github.com/jhobertc/drive-gram/issues/new/choose). Quer mexer no código? Veja o [guia de contribuição](CONTRIBUTING.md).
+
 ## Licença
 
 [MIT](LICENSE)

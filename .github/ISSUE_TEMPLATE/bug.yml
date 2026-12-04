@@ -1,0 +1,49 @@
+name: Relatar um problema
+description: Algo não funcionou como deveria.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por ajudar! **Não cole aqui seu número de telefone, códigos de login nem nomes de arquivos pessoais.**
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Sistema
+      options: [Mac, Windows, Android]
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do Drive Gram
+      description: Aparece na página de Releases de onde você baixou, por exemplo 0.9.2.
+      placeholder: "0.9.2"
+    validations:
+      required: true
+  - type: input
+    id: versao-sistema
+    attributes:
+      label: Versão do sistema
+      placeholder: "macOS 15.2, Windows 11, Android 14..."
+  - type: textarea
+    id: aconteceu
+    attributes:
+      label: O que aconteceu
+      description: Conte o que você fez, o que esperava e o que aconteceu.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como repetir o problema
+      placeholder: |
+        1. Abri o app
+        2. Arrastei um arquivo de 3 GB para a pasta
+        3. ...
+  - type: textarea
+    id: registro
+    attributes:
+      label: Registro (opcional)
+      description: Trecho do registro do app, se tiver. Revise antes e apague dados pessoais.
+      render: text

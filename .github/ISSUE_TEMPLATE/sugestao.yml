@@ -1,0 +1,21 @@
+name: Sugerir uma ideia
+description: Uma função nova ou uma melhoria.
+labels: [sugestão]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: Qual é a ideia
+    validations:
+      required: true
+  - type: textarea
+    id: porque
+    attributes:
+      label: Por que seria útil
+      description: Que problema ela resolve para você?
+  - type: dropdown
+    id: sistema
+    attributes:
+      label: Em qual sistema
+      multiple: true
+      options: [Mac, Windows, Android, Todos]
