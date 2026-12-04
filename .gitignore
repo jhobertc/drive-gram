@@ -18,6 +18,7 @@ app_src/src/chave-api.dat
 
 # mídia de divulgação e rascunhos
 promo/
+promo-github/
 prints/
 .DS_Store
 *.apk
