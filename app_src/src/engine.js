@@ -301,6 +301,13 @@ class Engine {
     const depois = this.index.stats().files;
     this.log(`Mudanças de outro computador aplicadas (${depois - antes >= 0 ? '+' : ''}${depois - antes} arquivos).`);
     this._emit();
+    // um aparelho com índice desatualizado pode "apagar" o que não conhecia: o que sumiu mas segue no canal volta
+    // (apagar de verdade passa pela Lixeira ou apaga as mensagens, e isso a recuperação não desfaz)
+    if (depois < antes) {
+      this._serial(() => this._recuperarDoCanal())
+        .then((n) => { if (n) this.index.changed(); })
+        .catch((e) => this.log('Recuperação de arquivos do canal falhou:', e.message));
+    }
   }
 
   _serial(fn) {

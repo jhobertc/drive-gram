@@ -71,3 +71,26 @@ test('índice novo que a busca do Telegram ainda não mostra é achado nas mensa
   assert.strictEqual(r.msgId, 12);
   assert.strictEqual(r.data.rev, 12);
 });
+
+test('índice desatualizado de outro aparelho que tira arquivos dispara a recuperação do canal', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dg-apl-'));
+  const index = new IndexStore(path.join(dir, 'i.json'));
+  index.putFile('/a.mp4', { size: 5, parts: [{ msgId: 1, size: 5 }] });
+  index.putFile('/b.mp4', { size: 5, parts: [{ msgId: 2, size: 5 }] });
+  const base = index.toJSON();
+  let recuperou = 0;
+  const fake = {
+    index, config: {}, saveConfig() {}, log() {}, _emit() {},
+    _lerBase: () => base, _gravarBase() {},
+    _serial: (fn) => Promise.resolve().then(fn),
+    _recuperarDoCanal: async () => { recuperou++; return 0; },
+  };
+  const remoto = { msgId: 9, data: { ...base, nodes: base.nodes.filter((n) => n.path !== '/b.mp4') } };
+  Engine.prototype._aplicarRemoto.call(fake, remoto);
+  await new Promise((r) => setTimeout(r, 10));
+  assert.ok(!index.get('/b.mp4'));
+  assert.strictEqual(recuperou, 1);
+  Engine.prototype._aplicarRemoto.call(fake, { msgId: 10, data: index.toJSON() }); // sem perda: não varre o canal
+  await new Promise((r) => setTimeout(r, 10));
+  assert.strictEqual(recuperou, 1);
+});
