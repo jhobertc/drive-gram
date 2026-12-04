@@ -4,7 +4,7 @@
 
 <p align="center">Use o Telegram como um disco na nuvem sem limite de espaço, no <b>Mac</b>, no <b>Windows</b> e no <b>Android</b>.</p>
 
-<p align="center"><a href="docs/drive-gram.mp4?raw=true"><img src="docs/capa.jpg" width="720" alt="Vídeo de apresentação do Drive Gram"></a><br><a href="docs/drive-gram.mp4?raw=true">▶ Assista ao vídeo de apresentação (39 s)</a></p>
+https://github.com/user-attachments/assets/3f79a308-e44d-431a-8657-ab82f4e92368
 
 <p align="center"><sub>Narração: ElevenLabs · Música: "Infinity", de Arulo (Mixkit)</sub></p>
 
