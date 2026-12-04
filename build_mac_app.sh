@@ -76,7 +76,7 @@ codesign --force --deep --sign - "$APP"
 echo "Built: $APP"
 
 # bash build_mac_app.sh --instalar  -> copia para /Applications (feche o app antes)
-if [ "$1" = "--instalar" ]; then
+if [ "${1:-}" = "--instalar" ]; then
   rm -rf "/Applications/Drive Gram.app"
   ditto "$APP" "/Applications/Drive Gram.app"
   echo "Instalado: /Applications/Drive Gram.app"

@@ -14,6 +14,20 @@ O Drive Gram guarda seus arquivos num canal privado da sua própria conta do Tel
 
 > Projeto independente, sem ligação com o Telegram. Use por sua conta e risco e respeite os [Termos de Serviço do Telegram](https://telegram.org/tos).
 
+## Baixar
+
+Baixe o app pronto na página de [**Releases**](https://github.com/jhobertc/drive-gram/releases/latest). Não precisa de chave nem de configuração: é só instalar e entrar com a sua conta do Telegram, pelo QR Code ou pelo número de telefone.
+
+| Sistema | Arquivo | Como instalar |
+|---|---|---|
+| **Mac** (Apple Silicon: M1 ou mais novo) | `Drive-Gram-Mac-<versão>.dmg` | Abra o `.dmg` e arraste o Drive Gram para Aplicativos. |
+| **Windows** 10 ou 11 (64 bits) | `Drive-Gram-Windows-<versão>.zip` | Descompacte e abra `Drive Gram.exe`. Na primeira vez, ele pede para instalar o WinFsp, que cria a unidade de disco. |
+| **Android** 10 ou mais novo | `Drive-Gram-Android-<versão>.apk` | Abra o `.apk` no celular e permita a instalação de apps desta fonte. |
+
+O app ainda não tem assinatura da Apple nem da Microsoft, então o sistema avisa na primeira vez que você abre:
+- **Mac:** se aparecer que o app não pode ser aberto, vá em Ajustes do Sistema → Privacidade e Segurança e clique em **Abrir Mesmo Assim**.
+- **Windows:** na tela azul do SmartScreen, clique em **Mais informações** → **Executar assim mesmo**.
+
 ## O que ele faz
 
 - **Pasta no computador**
@@ -59,11 +73,13 @@ Finder / Explorer ──► rclone (NFS no Mac, WinFsp no Windows) ──► ser
 
 ## Compilar
 
+Esta parte é só para quem quer gerar o próprio build. Para usar o app, basta [baixar](#baixar).
+
 Os scripts rodam num **Mac com Apple Silicon**. É preciso ter o Node.js 20 ou mais novo.
 
 ### 1. Chave do Telegram
 
-Crie um app em [my.telegram.org](https://my.telegram.org) para conseguir um `api_id` e um `api_hash`. Depois grave a chave no projeto. O arquivo `app_src/src/chave-api.dat` não vai para o git.
+O app pronto já vem com uma chave. Quem compila precisa da sua própria, porque o Telegram dá uma chave por desenvolvedor. Crie um app em [my.telegram.org](https://my.telegram.org) para conseguir um `api_id` e um `api_hash`. Depois grave a chave no projeto. O arquivo `app_src/src/chave-api.dat` não vai para o git.
 
 ```bash
 node -e "require('./app_src/src/chave-api').gravarChaveEmbutida(123456, '0123456789abcdef0123456789abcdef')"
